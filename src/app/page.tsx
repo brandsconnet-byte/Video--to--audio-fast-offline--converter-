@@ -36,6 +36,7 @@ import { TopNav } from "@/components/TopNav";
 import { UploadZone } from "@/components/UploadZone";
 import { ConversionCard } from "@/components/ConversionCard";
 import { EnhanceDialog } from "@/components/EnhanceDialog";
+import { SupportCard } from "@/components/SupportCard";
 
 interface Notice {
   id: string;
@@ -93,6 +94,22 @@ export default function AudioSyncStudioPage() {
     const timer = setTimeout(() => setNotice(null), 3500);
     return () => clearTimeout(timer);
   }, [notice]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("support") !== "thanks") return;
+
+    showNotice("success", "Thank you for supporting AudioSync!");
+    localStorage.setItem("audiosync-support-dismissed", "1");
+    window.dispatchEvent(new Event("audiosync-support-dismiss"));
+    params.delete("support");
+    const query = params.toString();
+    window.history.replaceState(
+      {},
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}`
+    );
+  }, [showNotice]);
 
   useEffect(() => {
     let active = true;
@@ -458,6 +475,8 @@ export default function AudioSyncStudioPage() {
           isGeneratingSample={isGeneratingSample}
           fileInputRef={fileInputRef}
         />
+
+        <SupportCard />
 
         {/* Batch Rename + Track List */}
         {isHydrated && tracks.length > 0 && (
