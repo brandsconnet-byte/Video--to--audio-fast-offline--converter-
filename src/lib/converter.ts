@@ -424,51 +424,6 @@ export async function encodeMp3(
   return new Blob(mp3Chunks, { type: "audio/mpeg" });
 }
 
-export async function encodeForTranscription(
-  blob: Blob
-): Promise<{ base64: string; mimeType: string }> {
-  const arr = await blob.arrayBuffer();
-  const AudioCtx = getAudioContextClass();
-  const ctx = new AudioCtx();
-  let decoded: AudioBuffer;
-  try {
-    decoded = await ctx.decodeAudioData(arr);
-  } finally {
-    await ctx.close().catch(() => {});
-  }
-
-  const maxDuration = Math.min(decoded.duration, 480);
-  const targetRate = 16000;
-  const offline = new OfflineAudioContext(
-    1,
-    Math.ceil(maxDuration * targetRate),
-    targetRate
-  );
-  const src = offline.createBufferSource();
-  src.buffer = decoded;
-  src.connect(offline.destination);
-  src.start(0, 0, maxDuration);
-  const mono16k = await offline.startRendering();
-
-  const compactMp3 = await encodeMp3(mono16k, 64);
-  const base64 = await blobToBase64(compactMp3);
-  return { base64, mimeType: "audio/mp3" };
-}
-
-export function blobToBase64(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const res = reader.result as string;
-      const comma = res.indexOf(",");
-      resolve(comma >= 0 ? res.slice(comma + 1) : res);
-    };
-    reader.onerror = () => reject(new Error("Failed to encode audio payload."));
-    reader.readAsDataURL(blob);
-  });
-}
-
-// Save directly onto user's local device without network dependency
 export async function saveAudioToDevice(
   blob: Blob,
   filename: string

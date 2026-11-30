@@ -381,20 +381,6 @@ export default function AudioSyncStudioPage() {
     [tracks, processSingleTrack, showNotice, getDisplayName]
   );
 
-  const handleSaveTranscript = useCallback(
-    (trackId: string, transcript: string) => {
-      setTracks((prev) =>
-        prev.map((item) => {
-          if (item.id !== trackId) return item;
-          const updated = { ...item, transcript };
-          saveTrackToDB(updated).catch(() => {});
-          return updated;
-        })
-      );
-    },
-    []
-  );
-
   const handleSavedNotice = useCallback(
     (filename: string) => {
       showNotice("success", `Saving ${filename} to your device.`);
@@ -592,7 +578,6 @@ export default function AudioSyncStudioPage() {
         track={enhancingTrack}
         onClose={() => setEnhancingTrackId(null)}
         onApplyMastering={handleApplyMastering}
-        onSaveTranscript={handleSaveTranscript}
       />
 
       <AnimatePresence>

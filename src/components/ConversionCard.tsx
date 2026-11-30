@@ -200,7 +200,7 @@ export function ConversionCard({
               <button
                 type="button"
                 onClick={() => onOpenEnhance(track)}
-                title="Master EQ or Transcribe Audio"
+                title="Master EQ and compression offline"
                 className="inline-flex items-center gap-1.5 px-2.5 h-8 text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 hover:bg-violet-100 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
                 <Sliders className="w-3.5 h-3.5" aria-hidden="true" />

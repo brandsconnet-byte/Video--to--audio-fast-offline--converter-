@@ -79,7 +79,6 @@ export interface TrackItem {
   options: ConversionOptions;
   analysis?: AudioAnalysis;
   masteringAdvice?: MasteringAdvice;
-  transcript?: string;
   createdAt: number;
   // Runtime-only / IDB-persisted references
   sourceFile?: File;
